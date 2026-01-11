@@ -52,7 +52,10 @@ def get_depth_at_coordinate_reproject(tif_path, lat, lon):
 
 if __name__ == "__main__":
     # Path to the ORIGINAL file (EPSG:26914)
-    tif_file_path = "./Bathymetry (m)1.tif" 
+    # tif_file_path = "./Bathymetry (m)1.tif"  # Lake Winnipeg
+    # https://canwin-datahub.ad.umanitoba.ca/data/dataset/lmb-bathym
+    tif_file_path = "./lmb_dem_greg_m.tiff" # Lake Manitoba
+
 
     if len(sys.argv) == 3:
         try:
@@ -64,6 +67,7 @@ if __name__ == "__main__":
     else:
         print("--- Advanced Lake Depth Finder (Auto-Reprojection) ---")
         try:
+            # 50.46890509886165, -98.28578785510717 # Lake Manitoba
             input_lat = float(input("Enter Latitude (e.g., 50.573): "))
             input_lon = float(input("Enter Longitude (e.g., -96.606): "))
         except ValueError:
